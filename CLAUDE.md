@@ -31,4 +31,3 @@ A definir pelo Tech Lead.
 A definir pelo Tech Lead.
 
 ## Regras
-As rotas de /public não exigem autenticação
