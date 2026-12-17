@@ -1,0 +1,53 @@
+{
+  "tasks": [
+    {
+      "code": "T-1",
+      "status": "pending",
+      "description": "Criar a base do projeto: `package.json` com os scripts (dev, build, start, test, lint, typecheck), `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `.gitignore` atualizado, o ADR `docs/adr/0001-stack-inicial.md` e as seções do `CLAUDE.md`.",
+      "expectedTests": "`pnpm install` conclui; `pnpm run typecheck` e `pnpm run build` terminam sem erro.",
+      "coversAcceptanceCriteria": [
+        "AC-1"
+      ]
+    },
+    {
+      "code": "T-2",
+      "status": "pending",
+      "description": "Configurar o Biome (`biome.json`) e o script `lint`.",
+      "expectedTests": "`pnpm run lint` termina sem erros sobre o código do projeto; um erro de lint introduzido de propósito faz o comando falhar.",
+      "coversAcceptanceCriteria": [
+        "AC-3"
+      ]
+    },
+    {
+      "code": "T-3",
+      "status": "pending",
+      "description": "Configurar o Vitest (`vitest.config.mts`, `vitest.setup.ts`) com Testing Library e jsdom, e o script `test`.",
+      "expectedTests": "`pnpm run test` executa a suíte e termina com sucesso.",
+      "coversAcceptanceCriteria": [
+        "AC-2"
+      ]
+    },
+    {
+      "code": "T-4",
+      "status": "pending",
+      "description": "Criar `src/app/layout.tsx`, `src/app/globals.css` e a home em `src/app/page.tsx`, com o teste `src/app/page.test.tsx`.",
+      "expectedTests": "A home renderiza um heading de nível 1 com o nome do projeto.",
+      "coversAcceptanceCriteria": [
+        "AC-2",
+        "AC-4"
+      ]
+    },
+    {
+      "code": "T-5",
+      "status": "pending",
+      "description": "Criar `src/lib/auth/verify-identity.ts` (nega enquanto não houver provedor) e `src/proxy.ts`, aplicado a todos os caminhos sem exceção, respondendo 401 sem identidade verificada; testes em `src/proxy.test.ts` e `src/lib/auth/verify-identity.test.ts`.",
+      "expectedTests": "Com identidade verificada (simulada), `/` segue para a home; sem identidade, a resposta é 401; a verificação sem provedor configurado nega; a resposta 401 e os logs não contêm cookies, tokens nem dados pessoais.",
+      "coversAcceptanceCriteria": [
+        "AC-4",
+        "AC-5"
+      ]
+    }
+  ],
+  "issueKey": "KAN-16",
+  "specVersion": 1
+}
