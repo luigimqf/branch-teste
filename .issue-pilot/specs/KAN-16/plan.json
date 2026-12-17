@@ -49,14 +49,24 @@
     },
     {
       "code": "T-6",
-      "status": "pending",
+      "status": "invalidated",
       "description": "Acrescentar à home em `src/app/page.tsx` um parágrafo com o texto fixo \"Este é um site de teste para o issue-pilot.\", estilizado com Tailwind no mesmo padrão do parágrafo atual, e um teste novo em `src/app/page.test.tsx`.",
       "expectedTests": "A home renderiza, visível, o texto \"Este é um site de teste para o issue-pilot.\"; o teste do h1 continua passando; `pnpm run lint`, `pnpm run typecheck` e `pnpm run test` terminam sem erro.",
       "coversAcceptanceCriteria": [
         "AC-6"
       ]
+    },
+    {
+      "code": "T-7",
+      "status": "pending",
+      "description": "Reverter o último commit (1c10d2c, T-6) com git revert, deixando a home sem o parágrafo do texto de site de teste e src/app/page.test.tsx sem o teste correspondente.",
+      "expectedTests": "A home renderiza o h1; a home não exibe mais o texto 'Este é um site de teste para o issue-pilot.'; pnpm run lint, typecheck, test e build terminam sem erro.",
+      "coversAcceptanceCriteria": [
+        "AC-2",
+        "AC-4"
+      ]
     }
   ],
   "issueKey": "KAN-16",
-  "specVersion": 2
+  "specVersion": 3
 }
