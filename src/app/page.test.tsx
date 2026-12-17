@@ -8,4 +8,10 @@ describe("página home", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "branch-teste" })).toBeVisible();
   });
+
+  it("exibe o texto informando que é um site de teste para o issue-pilot", () => {
+    render(<Home />);
+
+    expect(screen.getByText("Este é um site de teste para o issue-pilot.")).toBeVisible();
+  });
 });
