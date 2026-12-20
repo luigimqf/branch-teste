@@ -1,0 +1,18 @@
+# Issue-Pilot
+.issue-pilot
+
+# Dependências
+node_modules
+
+# Next.js
+.next
+next-env.d.ts
+
+# TypeScript
+*.tsbuildinfo
+
+# Testes
+coverage
+
+# Variáveis de ambiente
+.env*

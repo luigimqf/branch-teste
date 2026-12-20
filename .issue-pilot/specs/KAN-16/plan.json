@@ -1,0 +1,82 @@
+{
+  "tasks": [
+    {
+      "code": "T-1",
+      "status": "done",
+      "description": "Criar a base do projeto: `package.json` com os scripts (dev, build, start, test, lint, typecheck), `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `.gitignore` atualizado, o ADR `docs/adr/0001-stack-inicial.md` e as seções do `CLAUDE.md`.",
+      "expectedTests": "`pnpm install` conclui; `pnpm run typecheck` e `pnpm run build` terminam sem erro.",
+      "coversAcceptanceCriteria": [
+        "AC-1"
+      ]
+    },
+    {
+      "code": "T-2",
+      "status": "done",
+      "description": "Configurar o Biome (`biome.json`) e o script `lint`.",
+      "expectedTests": "`pnpm run lint` termina sem erros sobre o código do projeto; um erro de lint introduzido de propósito faz o comando falhar.",
+      "coversAcceptanceCriteria": [
+        "AC-3"
+      ]
+    },
+    {
+      "code": "T-3",
+      "status": "done",
+      "description": "Configurar o Vitest (`vitest.config.mts`, `vitest.setup.ts`) com Testing Library e jsdom, e o script `test`.",
+      "expectedTests": "`pnpm run test` executa a suíte e termina com sucesso.",
+      "coversAcceptanceCriteria": [
+        "AC-2"
+      ]
+    },
+    {
+      "code": "T-4",
+      "status": "done",
+      "description": "Criar `src/app/layout.tsx`, `src/app/globals.css` e a home em `src/app/page.tsx`, com o teste `src/app/page.test.tsx`.",
+      "expectedTests": "A home renderiza um heading de nível 1 com o nome do projeto.",
+      "coversAcceptanceCriteria": [
+        "AC-2",
+        "AC-4"
+      ]
+    },
+    {
+      "code": "T-5",
+      "status": "done",
+      "description": "Criar `src/lib/auth/verify-identity.ts` (nega enquanto não houver provedor) e `src/proxy.ts`, aplicado a todos os caminhos sem exceção, respondendo 401 sem identidade verificada; testes em `src/proxy.test.ts` e `src/lib/auth/verify-identity.test.ts`.",
+      "expectedTests": "Com identidade verificada (simulada), `/` segue para a home; sem identidade, a resposta é 401; a verificação sem provedor configurado nega; a resposta 401 e os logs não contêm cookies, tokens nem dados pessoais.",
+      "coversAcceptanceCriteria": [
+        "AC-4",
+        "AC-5"
+      ]
+    },
+    {
+      "code": "T-6",
+      "status": "invalidated",
+      "description": "Acrescentar à home em `src/app/page.tsx` um parágrafo com o texto fixo \"Este é um site de teste para o issue-pilot.\", estilizado com Tailwind no mesmo padrão do parágrafo atual, e um teste novo em `src/app/page.test.tsx`.",
+      "expectedTests": "A home renderiza, visível, o texto \"Este é um site de teste para o issue-pilot.\"; o teste do h1 continua passando; `pnpm run lint`, `pnpm run typecheck` e `pnpm run test` terminam sem erro.",
+      "coversAcceptanceCriteria": [
+        "AC-6"
+      ]
+    },
+    {
+      "code": "T-7",
+      "status": "done",
+      "description": "Reverter o último commit (1c10d2c, T-6) com git revert, deixando a home sem o parágrafo do texto de site de teste e src/app/page.test.tsx sem o teste correspondente.",
+      "expectedTests": "A home renderiza o h1; a home não exibe mais o texto 'Este é um site de teste para o issue-pilot.'; pnpm run lint, typecheck, test e build terminam sem erro.",
+      "coversAcceptanceCriteria": [
+        "AC-2",
+        "AC-4"
+      ]
+    },
+    {
+      "code": "T-8",
+      "status": "pending",
+      "description": "Trocar o texto do `h1` da home em `src/app/page.tsx` de \"branch-teste\" para \"Branch Teste\" e ajustar o teste em `src/app/page.test.tsx` para o novo texto. O parágrafo, as classes do Tailwind e `src/app/layout.tsx` não mudam.",
+      "expectedTests": "A home renderiza um heading de nível 1 visível com o nome \"Branch Teste\"; `pnpm run lint`, `pnpm run typecheck`, `pnpm run test` e `pnpm run build` terminam sem erro.",
+      "coversAcceptanceCriteria": [
+        "AC-2",
+        "AC-4"
+      ]
+    }
+  ],
+  "issueKey": "KAN-16",
+  "specVersion": 4
+}
