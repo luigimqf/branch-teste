@@ -58,9 +58,19 @@
     },
     {
       "code": "T-7",
-      "status": "pending",
+      "status": "done",
       "description": "Reverter o último commit (1c10d2c, T-6) com git revert, deixando a home sem o parágrafo do texto de site de teste e src/app/page.test.tsx sem o teste correspondente.",
       "expectedTests": "A home renderiza o h1; a home não exibe mais o texto 'Este é um site de teste para o issue-pilot.'; pnpm run lint, typecheck, test e build terminam sem erro.",
+      "coversAcceptanceCriteria": [
+        "AC-2",
+        "AC-4"
+      ]
+    },
+    {
+      "code": "T-8",
+      "status": "pending",
+      "description": "Trocar o texto do `h1` da home em `src/app/page.tsx` de \"branch-teste\" para \"Branch Teste\" e ajustar o teste em `src/app/page.test.tsx` para o novo texto. O parágrafo, as classes do Tailwind e `src/app/layout.tsx` não mudam.",
+      "expectedTests": "A home renderiza um heading de nível 1 visível com o nome \"Branch Teste\"; `pnpm run lint`, `pnpm run typecheck`, `pnpm run test` e `pnpm run build` terminam sem erro.",
       "coversAcceptanceCriteria": [
         "AC-2",
         "AC-4"
@@ -68,5 +78,5 @@
     }
   ],
   "issueKey": "KAN-16",
-  "specVersion": 3
+  "specVersion": 4
 }

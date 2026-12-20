@@ -6,6 +6,6 @@ describe("página home", () => {
   it("renderiza um heading de nível 1 com o nome do projeto", () => {
     render(<Home />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "branch-teste" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Branch Teste" })).toBeVisible();
   });
 });
